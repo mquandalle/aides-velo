@@ -1,6 +1,6 @@
-# `@betagouv/aides-velo`
+# `aides-velo`
 
-![NPM Version](https://img.shields.io/npm/v/%40betagouv%2Faides-velo) [![jsDocs.io](https://img.shields.io/badge/jsDocs.io-reference-blue)](https://www.jsdocs.io/package/@betagouv/aides-velo)
+![NPM Version](https://img.shields.io/npm/v/aides-velo) [![jsDocs.io](https://img.shields.io/badge/jsDocs.io-reference-blue)](https://www.jsdocs.io/package/aides-velo)
 
 Modèle [Publicodes](https://publi.codes) pour le calcul des aides vélo en
 France.
@@ -16,36 +16,36 @@ L'état de la couverture des aides par région est disponible dans `./couverture
 ## Installation
 
 ```sh
-npm install @betagouv/aides-velo
+npm install aides-velo
 ```
 
 ## Utilisation
 
 Par soucis de praticité, ce paquet expose en plus des règles Publicodes
 (accessible depuis
-[`./src/rules`](https://github.com/betagouv/publicodes-aides-velo/tree/main/src/rules)),
+[`./src/rules`](https://github.com/mquandalle/aides-velo/tree/main/src/rules)),
 une classe
-[`AidesVeloEngine`](https://www.jsdocs.io/package/@betagouv/aides-velo#AidesVeloEngine)
+[`AidesVeloEngine`](https://www.jsdocs.io/package/aides-velo#AidesVeloEngine)
 qui encapsule un moteur [Publicodes](https://publi.codes) afin de faciliter
 l'utilisation des règles.
 
 En exposant notamment la méthode
-[`computeAides`](https://www.jsdocs.io/package/@betagouv/aides-velo#AidesVeloEngine.computeAides)
+[`computeAides`](https://www.jsdocs.io/package/aides-velo#AidesVeloEngine.computeAides)
 qui permet de calculer et récupérer la liste de toutes les aides éligibles
 pour une situation donnée, ainsi que la méthode
-[`setInputs`](https://www.jsdocs.io/package/@betagouv/aides-velo#AidesVeloEngine.setInputs)
+[`setInputs`](https://www.jsdocs.io/package/aides-velo#AidesVeloEngine.setInputs)
 qui permet de définir les valeurs des questions du modèle de manière au format
 JS et _type-safe_ (voir le type
-[`Questions`](https://www.jsdocs.io/package/@betagouv/aides-velo#Questions)).
+[`Questions`](https://www.jsdocs.io/package/aides-velo#Questions)).
 
 > [!NOTE]
 > To see the full API documentation, please refer to
-> [jsDocs.io](https://www.jsdocs.io/package/@betagouv/aides-velo).
+> [jsDocs.io](https://www.jsdocs.io/package/aides-velo).
 
 ### Avec la classe `AidesVeloEngine`
 
 ```typescript
-import { AidesVeloEngine } from "@betagouv/aides-velo"
+import { AidesVeloEngine } from "aides-velo"
 
 // Initialisation du moteur
 const engine = new AidesVeloEngine()
@@ -82,11 +82,11 @@ engine
 ### Avec les règles Publicodes
 
 Il est également possible d'utiliser les règles Publicodes directement avec
-`@betagouv/aides-velo/rules`.
+`aides-velo/rules`.
 
 ```typescript
 import Engine, { formatValue } from "publicodes"
-import rules from "@betagouv/aides-velo/rules"
+import rules from "aides-velo/rules"
 
 const engine = new Engine(rules)
 
@@ -132,7 +132,7 @@ npm run doc
 
 Si vous avez repéré une erreur ou souhaitez ajouter une aide, vous pouvez
 simplement ouvrir [une
-issue](https://github.com/betagouv/publicodes-aides-velo/issues) ou si vous le
+issue](https://github.com/mquandalle/aides-velo/issues) ou si vous le
 souhaitez, ouvrir une _pull request_ avec les modifications nécessaires.
 
 Toutes les aides sont définie dans le fichier

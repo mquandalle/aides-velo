@@ -1,7 +1,7 @@
 {
-  "name": "@betagouv/aides-velo",
+  "name": "aides-velo",
   "description": "Modèle Publicodes pour le calcul des aides vélo en France",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "author": "Emile Rolley <emile.rolley@beta.gouv.fr>",
   "license": "Apache-2.0",
   "type": "module",
@@ -59,6 +59,7 @@
     "vitest": "^4.1.4"
   },
   "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "inlinedDependencies": {

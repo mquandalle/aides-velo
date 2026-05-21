@@ -1,4 +1,16 @@
-# @betagouv/aides-velo
+# aides-velo
+
+## 5.0.0
+
+### Major Changes
+
+- Publication du paquet sous le nom npm non scopé `aides-velo`.
+
+  Les imports changent de `@betagouv/aides-velo` vers `aides-velo`.
+
+  Mise à jour globale des aides vélo, avec ajout de nouvelles aides locales,
+  actualisation des règles existantes et déplacement d'aides expirées dans
+  l'historique.
 
 ## 4.0.0
 

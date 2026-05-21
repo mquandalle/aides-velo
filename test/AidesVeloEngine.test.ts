@@ -184,7 +184,7 @@ describe("AidesVeloEngine", () => {
 
       allAides.forEach((aide) => {
         if (aide.id === "aides . entzheim") {
-          expect(aide.lastUpdate).toEqual(new Date(2026, 3, 14))
+          expect(aide.lastUpdate).toEqual(new Date(2026, 4, 21))
           expect(aide.endDate).toEqual(new Date(2026, 11, 31))
           return
         }
@@ -204,32 +204,34 @@ describe("AidesVeloEngine", () => {
       const engine = globalTestEngine.shallowCopy()
       let aides = engine
         .setInputs({
-          "localisation . epci": "CC Orne Lorraine Confluences",
+          "localisation . epci": "CC du Pays de Saverne",
           "localisation . pays": "France",
-          "vélo . prix": 1000,
+          "vélo . prix": 2000,
+          "revenu fiscal de référence par part": 10000,
         })
         .computeAides()
 
       expect(aides).toHaveLength(1)
-      expect(aides[0].id).toEqual("aides . st2b")
-      expect(aides[0].amount).toEqual(300)
+      expect(aides[0].id).toEqual("aides . pays de saverne")
+      expect(aides[0].amount).toEqual(100)
       expect(aides[0].collectivity).toEqual({
         kind: "epci",
-        value: "CC Orne Lorraine Confluences",
-        code: "200070845",
+        value: "CC du Pays de Saverne",
+        code: "200068112",
       })
 
       aides = engine
         .setInputs({
-          "localisation . epci": "CC Coeur du Pays Haut",
+          "localisation . epci": "CC de l'Alsace Bossue",
           "localisation . pays": "France",
-          "vélo . prix": 1000,
+          "vélo . prix": 2000,
+          "revenu fiscal de référence par part": 10000,
         })
         .computeAides()
 
       expect(aides).toHaveLength(1)
-      expect(aides[0].id).toEqual("aides . st2b")
-      expect(aides[0].amount).toEqual(300)
+      expect(aides[0].id).toEqual("aides . pays de saverne")
+      expect(aides[0].amount).toEqual(100)
       // FIXME: should manage multiple localisations (see generate-aides-collectivities.ts)
       // expect(aides[2].collectivity).toEqual({
       //   kind: "epci",
@@ -239,7 +241,7 @@ describe("AidesVeloEngine", () => {
     })
 
     describe("with specific inputs", () => {
-      it("Ville de Montmorillon - vélo électrique", () => {
+      it("Ville de Montmorillon - aide expirée", () => {
         const engine = globalTestEngine.shallowCopy()
         const aides = engine
           .setInputs({
@@ -252,9 +254,8 @@ describe("AidesVeloEngine", () => {
           })
           .computeAides()
 
-        expect(aides).toHaveLength(2)
-        expect(contain(aides, "aides . montmorillon")).toBeTruthy()
-        expect(contain(aides, "aides . vienne gartempe")).toBeTruthy()
+        expect(aides).toHaveLength(0)
+        expect(contain(aides, "aides . montmorillon")).toBeFalsy()
       })
 
       it("Angers - vélo électrique sans abonnement TER", async () => {

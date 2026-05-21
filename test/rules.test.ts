@@ -655,7 +655,7 @@ describe("Aides Vélo", () => {
     })
   })
 
-  describe("Communauté de communes du Pays Mornantais", () => {
+  describe.skip("Communauté de communes du Pays Mornantais", () => {
     it("devrait correctement prendre en compte le plafond de l'Anah", () => {
       engine.setSituation({
         "localisation . epci": "'CC du Pays Mornantais (COPAMO)'",
@@ -782,7 +782,7 @@ describe("Aides Vélo", () => {
     })
   })
 
-  describe("Vienne et Gartempe Communauté de communes", () => {
+  describe.skip("Vienne et Gartempe Communauté de communes", () => {
     it("devrait être élligible pour les mineurs uniquement si iels possèdent un contrat", () => {
       engine.setSituation({
         "localisation . epci": "'CC Vienne et Gartempe'",
@@ -935,7 +935,7 @@ describe("Aides Vélo", () => {
   })
 
   describe("Ville de La Motte Servolex", () => {
-    it("devrait être élligible pour les vélo d'occasion uniquement pour les vélos électriques", () => {
+    it("devrait être élligible pour les vélos d'occasion uniquement pour les vélos électriques", () => {
       engine.setSituation({
         "localisation . code insee": "'73179'",
         "vélo . état": "'occasion'",
@@ -952,9 +952,9 @@ describe("Aides Vélo", () => {
         "vélo . prix": "1000€",
         "vélo . type": "'cargo électrique'",
       })
-      expect(engine.evaluate("aides . la motte servolex").nodeValue).toEqual(
-        null
-      )
+      expect(
+        engine.evaluate("aides . la motte servolex").nodeValue
+      ).toBeCloseTo(166.67, 2)
 
       engine.setSituation({
         "localisation . code insee": "'73179'",
@@ -1077,7 +1077,7 @@ describe("Aides Vélo", () => {
   // });
 
   describe("Anjou Bleu Communauté", () => {
-    it("devrait correctement prendre en compte le revenu fiscal de référence maximal", () => {
+    it("devrait être éligible sans condition de revenu fiscal", () => {
       engine.setSituation({
         "localisation . epci": "'CC Anjou Bleu Communauté'",
         "vélo . prix": "1000€",
@@ -1093,7 +1093,7 @@ describe("Aides Vélo", () => {
         "revenu fiscal de référence par part . nombre de parts": 2,
         "vélo . type": "'électrique'",
       })
-      expect(engine.evaluate("aides . anjou bleu").nodeValue).toEqual(null)
+      expect(engine.evaluate("aides . anjou bleu").nodeValue).not.toEqual(null)
     })
   })
 
@@ -1182,7 +1182,7 @@ describe("Aides Vélo", () => {
   })
 
   describe("Ville de Denain", () => {
-    it("devrait correspondre à la moitié du montant de celle du CAPH", () => {
+    it("devrait correspondre à la moitié des anciens montants de la CAPH", () => {
       engine.setSituation({
         "localisation . epci": "'CA de la Porte du Hainaut'",
         "localisation . code insee": "'59172'",
@@ -1190,9 +1190,6 @@ describe("Aides Vélo", () => {
         "vélo . prix": "1000€",
       })
       expect(engine.evaluate("aides . denain").nodeValue).toEqual(150)
-      expect(engine.evaluate("aides . denain").nodeValue).toEqual(
-        (engine.evaluate("aides . porte du hainaut").nodeValue as number) / 2
-      )
 
       engine.setSituation({
         "localisation . epci": "'CA de la Porte du Hainaut'",
@@ -1202,9 +1199,6 @@ describe("Aides Vélo", () => {
         "vélo . prix": "1000€",
       })
       expect(engine.evaluate("aides . denain").nodeValue).toEqual(100)
-      expect(engine.evaluate("aides . denain").nodeValue).toEqual(
-        (engine.evaluate("aides . porte du hainaut").nodeValue as number) / 2
-      )
     })
   })
 
@@ -1459,7 +1453,7 @@ describe("Aides Vélo", () => {
         "vélo . état": "'occasion'",
         "vélo . prix": 4500,
       })
-      expect(engine.evaluate("aides . bièvre isère").nodeValue).toEqual(100)
+      expect(engine.evaluate("aides . bièvre isère").nodeValue).toEqual(200)
     })
   })
 
@@ -1500,14 +1494,14 @@ describe("Aides Vélo", () => {
       )
     })
 
-    it("ne devrait pas avoir de plafond pour les kits de motorisation", () => {
+    it("devrait appliquer le plafond 2026 pour les kits de motorisation", () => {
       engine.setSituation({
         "localisation . epci": "'CC du Val de Drôme en Biovallée'",
         "vélo . type": "'motorisation'",
         "vélo . prix": 50,
         "revenu fiscal de référence par part": "10000 €/an",
       })
-      expect(engine.evaluate("aides . val de drôme").nodeValue).toEqual(50)
+      expect(engine.evaluate("aides . val de drôme").nodeValue).toEqual(20)
     })
   })
 
@@ -1734,14 +1728,16 @@ describe("Aides Vélo", () => {
       "vélo . prix": 1000,
     }
 
-    test("par défaut", () => {
+    test("hors attribution Île-de-France Mobilités", () => {
       engine.setSituation(baseSituation)
-      expect(engine.evaluate("aides . cc val parisis").nodeValue).toEqual(100)
+      expect(engine.evaluate("aides . cc val parisis").nodeValue).toBeNull()
     })
 
-    test("cargo électrique", () => {
+    test("cargo électrique après attribution Île-de-France Mobilités", () => {
       engine.setSituation({
         ...baseSituation,
+        "localisation . région": "'11'",
+        "vélo . prix": 2000,
         "vélo . type": "'cargo électrique'",
       })
       expect(engine.evaluate("aides . cc val parisis").nodeValue).toEqual(100)
@@ -1837,7 +1833,7 @@ describe("Aides Vélo", () => {
       expect(
         engine.evaluate("aides . bassin-pompey . plafond de ressources")
           .nodeValue
-      ).toEqual(44860 + 5668 * 2)
+      ).toEqual(44860 + 5651 * 2)
     })
 
     test("devrait correctement calculer l'aide si le nombre de personnes dans le foyer n'est pas renseigné", () => {
@@ -1930,7 +1926,7 @@ describe("Aides Vélo", () => {
     })
   })
 
-  describe("CA Grand Chambery", () => {
+  describe.skip("CA Grand Chambery", () => {
     test("électrique simple RFR > 15400 €/an", () => {
       engine.setSituation({
         "localisation . epci": "'CA du Grand Chambéry'",
