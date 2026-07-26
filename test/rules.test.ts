@@ -2170,6 +2170,78 @@ describe("Aides Vélo", () => {
       )
     })
 
+    test("Lacanau applique les barèmes de ressources et d'occasion", () => {
+      engine.setSituation({
+        "localisation . code insee": "'33214'",
+        "revenu fiscal de référence par part": "20000 €/an",
+        "vélo . état": "'occasion'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 1000,
+      })
+      expect(engine.evaluate("aides . lacanau").nodeValue).toEqual(300)
+
+      engine.setSituation({
+        "localisation . code insee": "'33214'",
+        "revenu fiscal de référence par part": "30000 €/an",
+        "vélo . état": "'neuf'",
+        "vélo . type": "'mécanique simple'",
+        "vélo . prix": 1000,
+      })
+      expect(engine.evaluate("aides . lacanau").nodeValue).toEqual(100)
+    })
+
+    test("Bonneville plafonne l'aide selon le type de vélo", () => {
+      engine.setSituation({
+        "localisation . code insee": "'74042'",
+        "vélo . état": "'neuf'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 2000,
+      })
+      expect(engine.evaluate("aides . bonneville").nodeValue).toEqual(250)
+
+      engine.setSituation({
+        "localisation . code insee": "'74042'",
+        "vélo . état": "'neuf'",
+        "vélo . type": "'mécanique simple'",
+        "vélo . prix": 400,
+      })
+      expect(engine.evaluate("aides . bonneville").nodeValue).toEqual(100)
+    })
+
+    test("Saint-Orens limite la prime aux VAE de 2 500 euros maximum", () => {
+      engine.setSituation({
+        "localisation . code insee": "'31506'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 2500,
+      })
+      expect(engine.evaluate("aides . saint-orens").nodeValue).toEqual(100)
+
+      engine.setSituation({
+        "localisation . code insee": "'31506'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 2501,
+      })
+      expect(engine.evaluate("aides . saint-orens").nodeValue).toBeNull()
+    })
+
+    test("Les Angles réserve l'aide aux VAE neufs d'au moins 400 euros", () => {
+      engine.setSituation({
+        "localisation . code insee": "'30011'",
+        "vélo . état": "'neuf'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 400,
+      })
+      expect(engine.evaluate("aides . les angles").nodeValue).toEqual(100)
+
+      engine.setSituation({
+        "localisation . code insee": "'30011'",
+        "vélo . état": "'neuf'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 399,
+      })
+      expect(engine.evaluate("aides . les angles").nodeValue).toBeNull()
+    })
+
     test("Châteauroux couvre aussi les vélos adaptés", () => {
       engine.setSituation({
         "localisation . epci": "'CA Châteauroux Métropole'",
