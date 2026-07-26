@@ -2054,4 +2054,129 @@ describe("Aides Vélo", () => {
       expect(engine.evaluate("aides . lille").nodeValue).toEqual(180)
     })
   })
+
+  describe("Aides vérifiées en juillet 2026", () => {
+    test("DLVAgglo réserve l'aide aux adultes en activité", () => {
+      engine.setSituation({
+        "localisation . epci": "'CA Durance-Lubéron-Verdon Agglomération'",
+        "demandeur . âge": 30,
+        "demandeur . statut": "'salarié'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 1500,
+      })
+      expect(engine.evaluate("aides . dlvagglo").nodeValue).toEqual(200)
+
+      engine.setSituation({
+        "localisation . epci": "'CA Durance-Lubéron-Verdon Agglomération'",
+        "demandeur . âge": 30,
+        "demandeur . statut": "'retraité'",
+        "vélo . type": "'électrique'",
+        "vélo . prix": 1500,
+      })
+      expect(engine.evaluate("aides . dlvagglo").nodeValue).toBeNull()
+    })
+
+    test("la Porte du Hainaut applique le barème et le plafond de 50 %", () => {
+      engine.setSituation({
+        "localisation . epci": "'CA de la Porte du Hainaut'",
+        "demandeur . âge": 35,
+        "vélo . état": "'neuf'",
+        "vélo . type": "'cargo électrique'",
+        "vélo . prix": 1000,
+      })
+      expect(engine.evaluate("aides . porte du hainaut").nodeValue).toEqual(400)
+
+      engine.setSituation({
+        "localisation . epci": "'CA de la Porte du Hainaut'",
+        "demandeur . âge": 35,
+        "vélo . état": "'neuf'",
+        "vélo . type": "'mécanique simple'",
+        "vélo . prix": 200,
+      })
+      expect(engine.evaluate("aides . porte du hainaut").nodeValue).toEqual(100)
+    })
+
+    test("Gouesnou distingue VAE, cargo électrique et vélo adapté", () => {
+      const situation = {
+        "localisation . code insee": "'29061'",
+        "demandeur . âge": 35,
+        "demandeur . en situation de handicap": "oui",
+        "vélo . prix": 2000,
+      } as const
+
+      engine.setSituation({ ...situation, "vélo . type": "'électrique'" })
+      expect(engine.evaluate("aides . gouesnou").nodeValue).toEqual(100)
+
+      engine.setSituation({
+        ...situation,
+        "vélo . type": "'cargo électrique'",
+      })
+      expect(engine.evaluate("aides . gouesnou").nodeValue).toEqual(200)
+
+      engine.setSituation({ ...situation, "vélo . type": "'adapté'" })
+      expect(engine.evaluate("aides . gouesnou").nodeValue).toEqual(400)
+    })
+
+    test("Grand Nancy applique les trois tranches de ressources", () => {
+      const situation = {
+        "localisation . epci": "'Métropole du Grand Nancy'",
+        "demandeur . âge": 35,
+        "vélo . type": "'cargo électrique'",
+        "vélo . prix": 3000,
+      } as const
+
+      engine.setSituation({
+        ...situation,
+        "revenu fiscal de référence par part": "7000 €/an",
+      })
+      expect(engine.evaluate("aides . grand nancy").nodeValue).toEqual(700)
+
+      engine.setSituation({
+        ...situation,
+        "revenu fiscal de référence par part": "12000 €/an",
+      })
+      expect(engine.evaluate("aides . grand nancy").nodeValue).toEqual(500)
+
+      engine.setSituation({
+        ...situation,
+        "revenu fiscal de référence par part": "20000 €/an",
+      })
+      expect(engine.evaluate("aides . grand nancy").nodeValue).toEqual(300)
+    })
+
+    test("Marne et Gondoire couvre les vélos cargo mécaniques", () => {
+      engine.setSituation({
+        "localisation . epci": "'CA Marne et Gondoire'",
+        "demandeur . âge": 35,
+        "vélo . type": "'cargo'",
+        "vélo . prix": 1000,
+      })
+      expect(engine.evaluate("aides . marne et gondoire").nodeValue).toEqual(
+        100
+      )
+    })
+
+    test("Aix-Marseille plafonne l'aide ZFE à 50 % du prix", () => {
+      engine.setSituation({
+        "localisation . epci": "'Métropole d'Aix-Marseille-Provence'",
+        "demandeur . âge": 35,
+        "vélo . type": "'cargo électrique'",
+        "vélo . prix": 1000,
+        "aides . aix-marseille zfe . réside travaille ou étudie dans la ZFE":
+          "oui",
+      })
+      expect(engine.evaluate("aides . aix-marseille zfe").nodeValue).toEqual(
+        500
+      )
+    })
+
+    test("Châteauroux couvre aussi les vélos adaptés", () => {
+      engine.setSituation({
+        "localisation . epci": "'CA Châteauroux Métropole'",
+        "vélo . type": "'adapté'",
+        "vélo . prix": 1000,
+      })
+      expect(engine.evaluate("aides . chateauroux").nodeValue).toEqual(200)
+    })
+  })
 })

@@ -9,16 +9,16 @@
 ###
 
 aides . écully:
- remplace: commune
- titre: Ville d'Écully
- applicable si:
-   toutes ces conditions:
-     - localisation . code insee = '69081'
-     - une de ces conditions:
-         - vélo . électrique
-         - vélo . motorisation
- valeur: 100€
- lien: https://www.ecully.fr/actualites-109/prime-pour-lachat-dun-velo-a-assistance-electrique-3708.html
+  remplace: commune
+  titre: Ville d'Écully
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '69081'
+      - une de ces conditions:
+          - vélo . électrique
+          - vélo . motorisation
+  valeur: 100€
+  lien: https://www.ecully.fr/actualites-109/prime-pour-lachat-dun-velo-a-assistance-electrique-3708.html
 
 # NOTE: pas d'indice sur la continuité de l'aide après le 31 décembre 2022
 aides . vesoul:
@@ -114,7 +114,6 @@ aides . ambert livradois forez:
     - sinon: 0€
   plafond: vélo . prix
   lien: https://www.ambertlivradoisforez.fr/actualites/ambert-livradois-forez-propose-une-aide-a-lachat-de-velo-a-assistance-electrique/
-
 
 # NOTE: fin de l'opération le 31 décembre 2023
 aides . ardenne:
@@ -330,15 +329,15 @@ aides . feignies:
 
 # NOTE: plus accessible, à vérifier en 2025
 aides . fourmies:
- remplace: commune
- titre: Ville de Fourmies
- applicable si:
-   toutes ces conditions:
-     - localisation . code insee = '59249'
-     - vélo . électrique
- valeur: 300€
- plafond: vélo . prix
- lien: https://www.fourmies.fr/pages/article-MOBILITE-prime-velo-electrique-27032019.html
+  remplace: commune
+  titre: Ville de Fourmies
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '59249'
+      - vélo . électrique
+  valeur: 300€
+  plafond: vélo . prix
+  lien: https://www.fourmies.fr/pages/article-MOBILITE-prime-velo-electrique-27032019.html
 
 # NOTE: ne semble plus d'actualité: https://www.ca-coeurdeflandre.fr/velo
 aides . flandre intérieure:
@@ -366,17 +365,17 @@ aides . flandre intérieure:
 
 # NOTE: introuvable sur le site de la ville, à vérifier en 2025
 aides . guirec:
- remplace: commune
- titre: Ville de Guirec
- applicable si:
-   toutes ces conditions:
-     - localisation . code insee = '22168'
-     - vélo . électrique
- valeur: 10% * vélo . prix
- plafond: 100€
- lien: http://ville.guirec.com/ma-ville/vie-quotidienne/les-transports/en-velo/aide-a-l-acquisition-d-un-velo-a-assistance-electrique.html
+  remplace: commune
+  titre: Ville de Guirec
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '22168'
+      - vélo . électrique
+  valeur: 10% * vélo . prix
+  plafond: 100€
+  lien: http://ville.guirec.com/ma-ville/vie-quotidienne/les-transports/en-velo/aide-a-l-acquisition-d-un-velo-a-assistance-electrique.html
 
-# NOTE: plus disponible sur le site 
+# NOTE: plus disponible sur le site
 aides . vexin normand:
   remplace: intercommunalité
   titre: Vexin Normand
@@ -394,7 +393,7 @@ aides . val-de-reuil:
   description: >
     Bonus Tous à Vélo -  Aide à l'acquisition d'un vélo électrique neuf ou
     d'occasion à usage personnel.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . code insee = '27701'
       - vélo . électrique ou mécanique
@@ -487,21 +486,21 @@ aides . mont de marsan:
   remplace: intercommunalité
   titre: Mont de Marsan Agglo
   description: >
-     Aide à l'achat pour un vélo à assistance électrique (VAE) ou un vélo
-     musculaire sans assistance.
+    Aide à l'achat pour un vélo à assistance électrique (VAE) ou un vélo
+    musculaire sans assistance.
   applicable si:
     toutes ces conditions:
       - localisation . epci = 'CA Mont de Marsan Agglomération'
       - demandeur . âge . majeur
       - vélo . électrique ou mécanique
-  valeur: 
+  valeur:
     variations:
-      - si: 
+      - si:
           toutes ces conditions:
             - vélo . électrique
             - vélo . prix >= 500€
         alors: 250€
-      - si: 
+      - si:
           toutes ces conditions:
             - vélo . mécanique
             - vélo . prix >= 200€
@@ -623,7 +622,7 @@ aides . arve salève:
     financière destinée aux habitants de son territoire pour acquérir un cycle
     classique ou à assistance électrique ou une remorque grâce à la Prim'O
     VélO jusqu'au 30 novembre 2024.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . epci = 'CC Arve et Salève'
       - demandeur . âge > 12 an
@@ -839,7 +838,7 @@ aides . annecy:
     d'une carte d'invalidité (pour prétendre au complément PMR). Le vélo choisi
     doit être un vélo de type « urbain » disponible dans l'un des commerces
     partenaires du Grand Annecy.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . epci = 'CA du Grand Annecy'
       - demandeur . âge . majeur
@@ -899,22 +898,22 @@ aides . annecy:
                 - vélo . état . neuf
                 - vélo . prix >= 200 €
                 - vélo . prix <= 1500 €
-            alors: 
+            alors:
               variations:
                 - si: revenu fiscal de référence par part < 14089 €/an
                   alors: 150€
-                - si: revenu fiscal de référence par part < 18000 €/an 
+                - si: revenu fiscal de référence par part < 18000 €/an
                   alors: 100€
                 - sinon: 0€
           - si:
               toutes ces conditions:
                 - vélo . mécanique simple
                 - vélo . état . occasion
-            alors: 
+            alors:
               variations:
                 - si: revenu fiscal de référence par part < 14089 €/an
                   alors: 70€
-                - si: revenu fiscal de référence par part < 18000 €/an 
+                - si: revenu fiscal de référence par part < 18000 €/an
                   alors: 50€
                 - sinon: 0€
           - sinon: 0€
@@ -1062,18 +1061,18 @@ aides . bonus vélo:
             - vélo . cargo
             - vélo . pliant
             - vélo . adapté
-        alors: 
+        alors:
           variations:
-            - si: 
+            - si:
                 une de ces conditions:
                   - revenu fiscal de référence par part <= 7100 €/an
                   - demandeur . en situation de handicap
               alors: 2000€
             - sinon: 1000€
       - si: vélo . électrique
-        alors: 
+        alors:
           variations:
-            - si: 
+            - si:
                 une de ces conditions:
                   - revenu fiscal de référence par part <= 7100 €/an
                   - demandeur . en situation de handicap
@@ -1081,13 +1080,13 @@ aides . bonus vélo:
             - sinon: 300€
       - sinon:
           variations:
-            - si: 
+            - si:
                 une de ces conditions:
                   - revenu fiscal de référence par part <= 7100 €/an
                   - demandeur . en situation de handicap
               alors: 150€
             - sinon: 0€
-  lien: https://www.economie.gouv.fr/particuliers/prime-velo-electrique# 
+  lien: https://www.economie.gouv.fr/particuliers/prime-velo-electrique#
   dernière mise à jour: 11/07/2025
   date de fin: 14/09/2025
 
@@ -1115,7 +1114,7 @@ aides . prime à la conversion:
   valeur: 40% * vélo . prix
   plafond:
     variations:
-      - si: 
+      - si:
           une de ces conditions:
             - revenu fiscal de référence par part <= 7100 €/an
             - demandeur . en situation de handicap
@@ -1168,10 +1167,10 @@ aides . avignon:
                 - vélo . cargo
                 - vélo . adapté
             - vélo . prix >= 30€
-        alors: 
+        alors:
           valeur: 50% * vélo . prix
           plafond: 100€
-      - si: 
+      - si:
           toutes ces conditions:
             - vélo . électrique
             - vélo . état . neuf
@@ -1189,7 +1188,7 @@ aides . avignon:
         alors:
           valeur: 50% * vélo . prix
           plafond: 50€
-      - si: 
+      - si:
           toutes ces conditions:
             - vélo . électrique
             - vélo . état . occasion
@@ -1198,7 +1197,7 @@ aides . avignon:
         alors:
           valeur: 70% * vélo . prix
           plafond: 70€
-      - si: 
+      - si:
           toutes ces conditions:
             - vélo . mécanique simple
             - vélo . état . occasion
@@ -1234,10 +1233,10 @@ aides . luberon:
   remplace: intercommunalité
   titre: Luberon Monts de Vaucluse
   description: >
-     Lancée le 16 septembre 2020 par LMV Agglomération, l'opération "LMV vous
-     met en selle" vous aide à acheter un vélo, neuf ou d'occasion, avec ou
-     sans assistance électrique. 
-  applicable si: 
+    Lancée le 16 septembre 2020 par LMV Agglomération, l'opération "LMV vous
+    met en selle" vous aide à acheter un vélo, neuf ou d'occasion, avec ou
+    sans assistance électrique.
+  applicable si:
     toutes ces conditions:
       - localisation . epci = 'CA Luberon Monts de Vaucluse'
       - demandeur . âge >= 16 an
@@ -1375,12 +1374,12 @@ aides . pau:
   valeur: 15% * vélo . prix
   plafond:
     variations:
-      - si: 
+      - si:
           une de ces conditions:
             - vélo . cargo
             - vélo . adapté
         alors: 350€
-      - si: 
+      - si:
           une de ces conditions:
             - vélo . pliant
             - vélo . électrique
@@ -1400,7 +1399,7 @@ aides . lescar:
     destination des habitant·es de la commune, en complément de celle accordée
     par Pau Béarn Pyrénées Mobilités.
   applicable si:
-    toutes ces conditions: 
+    toutes ces conditions:
       - localisation . code insee = '64335'
       - revenu fiscal de référence par part <= 20000 €/an
       - aides . pau > 0€
@@ -1408,12 +1407,12 @@ aides . lescar:
     - si: revenu fiscal de référence par part < 12000 €/an
       alors:
         variations:
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . cargo
                 - vélo . adapté
             alors: 450€
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . électrique
                 - vélo . pliant
@@ -1421,24 +1420,24 @@ aides . lescar:
     - si: revenu fiscal de référence par part < 16000 €/an
       alors:
         variations:
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . cargo
                 - vélo . adapté
             alors: 350€
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . électrique
                 - vélo . pliant
             alors: 200€
     - sinon:
         variations:
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . cargo
                 - vélo . adapté
             alors: 250€
-          - si: 
+          - si:
               une de ces conditions:
                 - vélo . électrique
                 - vélo . pliant
@@ -1450,9 +1449,9 @@ aides . boulonnais:
   remplace: intercommunalité
   titre: Agglo Boulonnais
   description: >
-     Aide financière pour l'achat d'un VAE dans le cadre d'un déplacement
-     domicile-travail. Elle concerne les salariés (privé / public), et les
-     personnes en recherche d'emploi.
+    Aide financière pour l'achat d'un VAE dans le cadre d'un déplacement
+    domicile-travail. Elle concerne les salariés (privé / public), et les
+    personnes en recherche d'emploi.
   applicable si:
     toutes ces conditions:
       - localisation . epci = 'CA du Boulonnais'
@@ -1494,8 +1493,7 @@ aides . département hérault:
   remplace: département
   titre: Département Hérault
   description: >
-    Chèque Hérault Vélo - En pause en attendant le plan Hérault Vélo 2025-2030. 
-
+    Chèque Hérault Vélo - En pause en attendant le plan Hérault Vélo 2025-2030.
 
   # Chèque Hérault Vélo - Aide à l'achat d'un vélo électrique neuf réalisé
   # auprès d'un professionnel exerçant son activité professionnelle sur le
@@ -1529,11 +1527,11 @@ aides . département hérault vélo adapté:
   titre: Département Hérault
   description: >
     Chèque Hérault Handi-Vélo - En pause en attendant le plan Hérault Vélo
-    2025-2030. 
+    2025-2030.
 
-# Chèque Hérault Handi-Vélo - Aide à l'achat d'un vélo électrique adapté ou
-# de matériel adapté (dispositif de troisième roue, guidons électriques…)
-# neuf et d'occasion. 
+  # Chèque Hérault Handi-Vélo - Aide à l'achat d'un vélo électrique adapté ou
+  # de matériel adapté (dispositif de troisième roue, guidons électriques…)
+  # neuf et d'occasion.
   applicable si:
     toutes ces conditions:
       - localisation . département = '34'
@@ -1552,7 +1550,7 @@ aides . oise:
   description: >
     Aide pour l'acquisition de vélos adultes classiques ou électriques (pour
     tout achat effectué entre 1er juillet 2023 et le 31 mars 2024).
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . département = '60'
       - une de ces conditions:
@@ -1606,13 +1604,13 @@ aides . creusot-montceau:
   valeur: 50% * vélo . prix
   plafond:
     variations:
-      - si: 
+      - si:
           toutes ces conditions:
             - demandeur . âge <= 14 an
             - demandeur . statut . étudiant
             - vélo . mécanique simple
         alors: 100€
-      - si: 
+      - si:
           toutes ces conditions:
             - demandeur . âge > 14 an
             - demandeur . statut . étudiant
@@ -1625,7 +1623,7 @@ aides . creusot-montceau:
             - si: vélo . motorisation
               alors: 350€
             - sinon: 0€
-      - si: 
+      - si:
           une de ces conditions:
             - demandeur . statut . salarié
             - demandeur . statut . retraité
@@ -1633,14 +1631,14 @@ aides . creusot-montceau:
         alors:
           variations:
             - si:
-                une de ces conditions: 
+                une de ces conditions:
                   - vélo . cargo électrique
                   - vélo . pliant électrique
                   - vélo . adapté # TODO: faire la distinction entre électrique et mécanique
               alors: 1500€
             - si:
-                une de ces conditions: 
-                  - vélo . cargo 
+                une de ces conditions:
+                  - vélo . cargo
                   - vélo . pliant
                   - vélo . adapté
               alors: 1000€
@@ -1706,7 +1704,6 @@ aides . haut val de sèvre:
   lien: https://cc-hautvaldesevre.fr/competences/environnement/mobilite/1558-aide-a-l-achat-d-un-velo-a-assistance-electrique.html
   dernière mise à jour: 13/02/2026
 
-
 # NOTE: règlement pour 2023 mais semble d'actualité jusqu'en 2030, à vérifier
 # en 2025.
 # Plus référencée sur page vélo de la CC
@@ -1722,14 +1719,14 @@ aides . pays des achards:
     Les vélos adaptés à un handicap pourront faire l'objet d'une étude
     spécifique. La demande de subvention doit être effectuée dans les 3 mois
     suivant l'achat.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . epci = 'CC du Pays des Achards'
       - demandeur . âge . majeur
   valeur: 25% * vélo . prix
   plafond:
     variations:
-      - si: 
+      - si:
           une de ces conditions:
             - vélo . cargo
             - vélo . adapté
@@ -1743,7 +1740,7 @@ aides . fier et usses:
   remplace: intercommunalité
   titre: Communauté de communes Fier et Usses
   description: Aide à l'achat d'un vélo
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . epci = 'CC Fier et Usses'
       - demandeur . âge . majeur
@@ -1815,7 +1812,6 @@ aides . dlvagglo:
   lien: https://www.espace-citoyens.net/manosque-dlva/espace-citoyens/Demande/NouvelleDemande/ENV/V_ELEC2025
   dernière mise à jour: 13/02/2026
 
-
 # TODO: à vérifier en 2027
 aides . camon:
   remplace: commune
@@ -1827,7 +1823,7 @@ aides . camon:
     avoir été acheté dans un magasin du territoire d'Amiens Métropole :
     vélociste, grande surface, etc. Les achats sur internet ne sont pas
     acceptés.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . code insee = '80164'
       - demandeur . âge . majeur
@@ -1899,12 +1895,12 @@ aides . villefranche beaujolais saône:
   remplace: intercommunalité
   titre: Villefranche Agglomération Beaujolais Saône
   description: >
-     la Communauté d'Agglomération Villefranche-Beaujolais-Saône a inscrit dans
-     son Plan Vélo adopté le 24 février 2022 un dispositif d'aides financières
-     à l'acquisition de vélos ou vélos à assistance électrique, neufs ou
-     d'occasion.
+    la Communauté d'Agglomération Villefranche-Beaujolais-Saône a inscrit dans
+    son Plan Vélo adopté le 24 février 2022 un dispositif d'aides financières
+    à l'acquisition de vélos ou vélos à assistance électrique, neufs ou
+    d'occasion.
 
-     Le dispositif est prolongé jusqu'au 31 décembre 2025.
+    Le dispositif est prolongé jusqu'au 31 décembre 2025.
   applicable si: localisation . epci = 'CA Villefranche Beaujolais Saône'
   valeur:
     variations:
@@ -1918,7 +1914,7 @@ aides . villefranche beaujolais saône:
   plafond: prix déduit des autres aides
   lien: https://www.agglo-villefranche.fr/aide-a-lachat-velo.html
   avec:
-    prix déduit des autres aides: 
+    prix déduit des autres aides:
       valeur: vélo . prix - (aides . état + aides . département + aides . région + aides . commune)
       plancher: 0€
   dernière mise à jour: 14/04/2026
@@ -1937,7 +1933,7 @@ aides . ville-sur-jarnioux:
       - localisation . code insee = '69265'
       - aides . villefranche beaujolais saône > 0€
   valeur: 50% * vélo . prix
-  plafond: 
+  plafond:
     variations:
       - si: vélo . état . neuf
         alors: 100€
@@ -2084,7 +2080,7 @@ aides . villers-sur-mer:
           - vélo . adapté
   valeur:
     variations:
-      - si: 
+      - si:
           une de ces conditions:
             - vélo . cargo
             - vélo . adapté
@@ -2117,7 +2113,7 @@ aides . cébazat:
     modes de déplacement doux, la Ville propose 4 aides à l'achat d'un vélo à
     assistance électrique et le prêt de vélos à assistance électrique. Clôture
     des demandes le 31 octobre 2025.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . code insee = '63063'
       - demandeur . âge . majeur
@@ -2167,7 +2163,7 @@ aides . grand est:
     de conversion doivent être finalisées le 31 octobre 2025 au plus tard. Passé
     cette date, aucune demande relative à ces deux types d’aide ne sera
     recevable, quelle que soit la date d’achat du vélo.
-  applicable si: 
+  applicable si:
     toutes ces conditions:
       - localisation . région = '44'
       - une de ces conditions:
@@ -2182,14 +2178,14 @@ aides . grand est:
               - demandeur . en situation de handicap
   valeur:
     variations:
-      - si: 
+      - si:
           toutes ces conditions:
             - demandeur . en situation de handicap
             - vélo . électrique simple
         alors:
           valeur: 70% * vélo . prix
           plafond: 500€
-      - si: 
+      - si:
           toutes ces conditions:
             - demandeur . en situation de handicap
             - vélo . adapté
@@ -2217,8 +2213,8 @@ aides . laon:
     Une aide forfaitaire de 300 € est accordée aux particuliers pour
     l'acquisition d’un VAE acheté chez un commerçant du territoire et ce, sans
     condition de ressource. 
-    
-    
+
+
     L'achat doit être effectué au plus tard avant le 31 décembre 2025.
   applicable si:
     toutes ces conditions:
@@ -2969,3 +2965,144 @@ aides . grand roye:
 
 # NOTE: source officielle consultée le 21/05/2026 : règlement 2025 avec date de
 # fin au 31/12/2025 ; aucune reconduction 2026 trouvée.
+
+aides . baisieux:
+  remplace: commune
+  titre: Ville de Baisieux
+  description: >
+    Aide à l'achat d'un vélo classique, VAE, vélo cargo ou kit
+    d'électrification (neuf ou d'occasion). Il était nécessaire de faire la
+    demande auprès de la mairie de Baisieux avant l'achat.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '59044'
+      - demandeur . âge . majeur
+      - une de ces conditions:
+          - vélo . électrique ou mécanique
+          - vélo . cargo
+          - vélo . motorisation
+  valeur: 20% * vélo . prix
+  plafond:
+    variations:
+      - si:
+          une de ces conditions:
+            - vélo . électrique
+            - vélo . cargo
+            - vélo . motorisation
+        alors: 200€
+      - sinon: 100€
+  lien: https://www.mairie-baisieux.fr/aides-et-subventions
+  date de fin: 31/05/2026
+  dernière mise à jour: 26/07/2026
+
+# NOTE: source officielle consultée le 26/07/2026 : la commune indique que la
+# période de dépôt des dossiers 2026 est désormais clôturée.
+
+aides . grand calais:
+  remplace: intercommunalité
+  titre: Grand Calais Terres et Mers - SITAC
+  description: >
+    L'aide était octroyée sous forme d'une subvention pour tout achat d'un vélo
+    neuf ou d'occasion, à assistance électrique ou non, entre le 1er décembre
+    2024 et le 30 juin 2026.
+  applicable si:
+    toutes ces conditions:
+      - une de ces conditions:
+          - localisation . epci = 'CA Grand Calais Terres et Mers'
+          - localisation . code insee = '62397'
+      - demandeur . âge > 10 an
+      - une de ces conditions:
+          - vélo . électrique ou mécanique
+          - vélo . adapté
+  valeur:
+    variations:
+      - si: vélo . électrique
+        alors: 250€
+      - sinon: 100€
+  plafond: vélo . prix
+  lien: https://www.grandcalais.fr/aide-achat-velo/
+  date de fin: 30/06/2026
+  dernière mise à jour: 26/07/2026
+
+# NOTE: source officielle consultée le 26/07/2026 : les achats postérieurs au
+# 30/06/2026 ne sont pas éligibles et aucune reconduction n'est annoncée.
+
+aides . grand besançon:
+  remplace: intercommunalité
+  titre: Grand Besançon Métropole
+  description: >
+    Grand Besançon Métropole proposait une aide à l'achat d'un vélo à
+    assistance électrique neuf, à hauteur de 25 % du prix d'achat.
+  applicable si:
+    toutes ces conditions:
+      - localisation . epci = 'CU Grand Besançon Métropole'
+      - demandeur . âge . majeur
+      - revenu fiscal de référence par part <= 20781€/an
+      - vélo . prix <= 3000€
+      - vélo . état . neuf
+      - vélo . électrique
+  valeur: 25% * vélo . prix
+  plafond:
+    variations:
+      - si: vélo . cargo
+        alors: 400€
+      - sinon: 200€
+  lien: https://www.grandbesancon.fr/demarche-administrative/subvention-pour-lachat-dun-velo-electrique/
+  date de fin: 30/06/2026
+  dernière mise à jour: 26/07/2026
+
+# NOTE: source officielle consultée le 26/07/2026 : la délibération du
+# 27/06/2024 fixe la fin au 30/06/2026 ; aucune délibération de reconduction
+# n'a été trouvée malgré le maintien de l'ancienne page d'information.
+
+aides . commune gap:
+  remplace: commune
+  titre: Commune de Gap
+  description: >
+    Aide pour l'achat d'un vélo à assistance électrique neuf ou d'un kit
+    d'électrification neuf et homologué, auprès d'un commerçant professionnel
+    implanté dans la commune.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '05061'
+      - demandeur . âge . majeur
+      - une de ces conditions:
+          - vélo . motorisation
+          - toutes ces conditions:
+              - vélo . électrique
+              - vélo . état . neuf
+  valeur: 25% * vélo . prix
+  plafond:
+    variations:
+      - si: vélo . électrique
+        alors: 200 €
+      - sinon: 150 €
+  lien: https://www.ville-gap.fr/aides-financieres-ville/
+  date de fin: 30/06/2026
+  dernière mise à jour: 26/07/2026
+
+# NOTE: source officielle consultée le 26/07/2026 : le dernier règlement et le
+# magazine municipal fixent la fin au 30/06/2026 ; la page des aides actuelles
+# ne mentionne plus ce dispositif et aucune reconduction n'a été trouvée.
+
+aides . haut vallespir:
+  remplace: intercommunalité
+  titre: Communauté de communes du Haut Vallespir
+  description: >
+    Aide à l'achat d'un vélo à assistance électrique neuf. Les vélos pliants,
+    cargos et tricycles électriques neufs sans batterie au plomb étaient aussi
+    visés par le règlement.
+  applicable si:
+    toutes ces conditions:
+      - localisation . epci = 'CC du Haut Vallespir'
+      - demandeur . âge . majeur
+      - revenu fiscal de référence par part <= 25660 €/an
+      - vélo . état . neuf
+      - vélo . électrique
+  valeur: 100 €
+  lien: https://www.haut-vallespir.fr/?page_id=5276
+  dernière mise à jour: 26/07/2026
+
+# NOTE: source officielle consultée le 26/07/2026 : la page du dispositif a
+# été retirée et la dernière attribution officielle trouvée date de mai 2024 ;
+# aucune preuve de reconduction en 2025 ou 2026 n'a été trouvée.
