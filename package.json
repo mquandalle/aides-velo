@@ -4,6 +4,10 @@
   "version": "5.1.0",
   "author": "Emile Rolley <emile.rolley@beta.gouv.fr>",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mquandalle/aides-velo.git"
+  },
   "type": "module",
   "types": "./dist/src/index.d.cts",
   "main": "./dist/src/index.cjs",
