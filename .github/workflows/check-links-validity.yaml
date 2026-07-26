@@ -27,8 +27,12 @@ jobs:
         env:
           CI: true
         timeout-minutes: 15
-      - if: steps.invalid_links.outputs.comment && steps.invalid_date.outputs.comment
+      - id: stale_dates
+        run: bun ./scripts/check-stale-aids.ts
+        env:
+          CI: true
+      - if: steps.invalid_links.outputs.comment || steps.invalid_date.outputs.comment || steps.stale_dates.outputs.comment
         uses: ./.github/actions/reopen-issue-with-comment
         with:
           issue-number: 2
-          comment: ${{ steps.invalid_links.outputs.comment }}${{ steps.invalid_date.outputs.comment }}
+          comment: ${{ steps.invalid_links.outputs.comment }}${{ steps.invalid_date.outputs.comment }}${{ steps.stale_dates.outputs.comment }}
