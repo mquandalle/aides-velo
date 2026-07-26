@@ -9237,3 +9237,103 @@ aides . aix-marseille zfe:
       question: Résidez-vous, travaillez-vous ou étudiez-vous dans le périmètre de la ZFE-m de Marseille ?
       type: booléen
       par défaut: non
+
+aides . lacanau:
+  remplace: commune
+  titre: Ville de Lacanau
+  description: >
+    Aide à l'achat d'un vélo neuf ou d'occasion homologué, mécanique ou à
+    assistance électrique, pour les habitants de Lacanau. Le montant dépend du
+    revenu fiscal de référence par part et une bonification de 20 % est
+    accordée pour l'occasion. Une seule aide est accordée par foyer fiscal,
+    dans la limite des crédits disponibles.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '33214'
+      - vélo . électrique ou mécanique
+  valeur:
+    variations:
+      - si: revenu fiscal de référence par part <= 28000 €/an
+        alors:
+          variations:
+            - si: vélo . état . occasion
+              alors:
+                variations:
+                  - si: vélo . électrique
+                    alors: 300€
+                  - sinon: 180€
+            - si: vélo . électrique
+              alors: 250€
+            - sinon: 150€
+      - sinon:
+          variations:
+            - si: vélo . état . occasion
+              alors:
+                variations:
+                  - si: vélo . électrique
+                    alors: 240€
+                  - sinon: 120€
+            - si: vélo . électrique
+              alors: 200€
+            - sinon: 100€
+  plafond: 50% * vélo . prix
+  lien: https://www.lacanau.fr/wp-content/uploads/2025/06/DL02072025-15A1_Modification-du-reglement-aide-velo.pdf
+  dernière mise à jour: 26/07/2026
+
+aides . bonneville:
+  remplace: commune
+  titre: Ville de Bonneville
+  description: >
+    Aide de 25 % du prix TTC pour l'achat d'un vélo neuf auprès d'un revendeur
+    situé dans le périmètre du Plan de protection de l'atmosphère. Le dossier
+    et le devis doivent être validés par la Ville avant l'achat.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '74042'
+      - vélo . état . neuf
+      - vélo . électrique ou mécanique
+  valeur: 25% * vélo . prix
+  plafond:
+    variations:
+      - si: vélo . électrique
+        alors: 250€
+      - sinon: 150€
+  lien: https://www.bonneville.fr/114-velos-et-pistes-cyclables.htm
+  dernière mise à jour: 26/07/2026
+
+aides . saint-orens:
+  remplace: commune
+  titre: Ville de Saint-Orens-de-Gameville
+  description: >
+    Prime de 100 € sans condition de ressources pour l'achat d'un vélo à
+    assistance électrique d'un prix inférieur ou égal à 2 500 € TTC. Elle
+    s'adresse aux particuliers et professionnels domiciliés à Saint-Orens et
+    reste attribuée dans la limite du budget municipal.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '31506'
+      - vélo . électrique simple
+      - vélo . prix <= 2500€
+  valeur: 100€
+  plafond: vélo . prix
+  lien: https://www.ville-saint-orens.fr/transition-energetique-et-sobriete-carbone/encourager-les-mobilites-durables/prime-velo/
+  dernière mise à jour: 26/07/2026
+
+aides . les angles:
+  remplace: commune
+  titre: Ville de Les Angles
+  description: >
+    Aide 2026 de 100 € pour l'achat d'un vélo à assistance électrique neuf
+    d'au moins 400 €. Elle est réservée aux habitants de la commune, à raison
+    d'une aide par foyer et par an, dans la limite des crédits disponibles.
+  applicable si:
+    toutes ces conditions:
+      - localisation . code insee = '30011'
+      - vélo . état . neuf
+      - vélo . électrique simple
+      - vélo . prix >= 400€
+  valeur: 100€
+  plafond: vélo . prix
+  lien: https://www.ville-les-angles.fr/actualites/velo-electrique-aide-a-lachat/
+  date de fin: 31/12/2026
+  dernière mise à jour: 26/07/2026
