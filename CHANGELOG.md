@@ -1,5 +1,11 @@
 # aides-velo
 
+## 5.2.0
+
+### Minor Changes
+
+- Ajoute les aides vélo de Lacanau, Bonneville, Saint-Orens-de-Gameville et Les Angles signalées par les usagers.
+
 ## 5.1.0
 
 ### Minor Changes
